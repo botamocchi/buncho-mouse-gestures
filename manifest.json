@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "かんたんマウスジェスチャー",
+  "version": "1.3.0",
+  "description": "右ボタンを押しながら動かして、ページやタブを操作する。データの収集も外部への通信もしません。",
+  "permissions": ["sessions"],
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": { "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" }, "default_popup": "list.html", "default_title": "ジェスチャー一覧" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*", "file:///*"],
+      "js": ["gestures.js", "gesture.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}

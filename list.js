@@ -1,0 +1,1 @@
+fillList(document.getElementById('list'));
